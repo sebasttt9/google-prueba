@@ -1,0 +1,988 @@
+        <style>
+          .download-card-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin: 56px 0 0 0;
+          }
+          .download-card {
+            position: relative;
+            background: #101014;
+            border-radius: 36px;
+            width: 90vw;
+            max-width: 1200px;
+            min-height: 420px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 32px 0 rgba(0,0,0,0.18);
+            margin: 0 auto;
+          }
+          #downloadParticles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            display: block;
+          }
+          .download-card-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            padding: 56px 64px;
+            max-width: 600px;
+          }
+          .download-card-content h2 {
+            font-size: 3rem;
+            font-weight: 400;
+            margin: 0 0 36px 0;
+            line-height: 1.1;
+          }
+          .download-buttons {
+            display: flex;
+            gap: 18px;
+          }
+          .download-btn {
+            border-radius: 2em;
+            font-size: 1.25rem;
+            font-weight: 500;
+            padding: 0.9em 2.2em;
+            text-decoration: none;
+            border: none;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: none;
+            display: inline-block;
+          }
+          .download-btn.white {
+            background: #fff;
+            color: #222;
+          }
+          .download-btn.white:hover {
+            background: #e0e0e0;
+          }
+          .download-btn.dark {
+            background: #23242a;
+            color: #fff;
+          }
+          .download-btn.dark:hover {
+            background: #33344a;
+          }
+          @media (max-width: 900px) {
+            .download-card-content {
+              padding: 32px 18px;
+            }
+            .download-card-content h2 {
+              font-size: 2.1rem;
+            }
+          }
+        </style>
+        <script>
+          // Partículas animadas solo dentro del card negro
+          function resizeDownloadParticles() {
+            const card = document.querySelector('.download-card');
+            const canvas = document.getElementById('downloadParticles');
+            if (!canvas || !card) return;
+            const rect = card.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+          }
+          function animateDownloadParticles() {
+            const canvas = document.getElementById('downloadParticles');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const w = canvas.width, h = canvas.height;
+            const t = Date.now() * 0.001;
+            const rows = 18, cols = 36;
+            for (let i = 0; i < rows; i++) {
+              for (let j = 0; j < cols; j++) {
+                const x = (w / (cols+1)) * (j+1) + Math.sin(t + i) * 4;
+                const y = (h / (rows+1)) * (i+1) + Math.cos(t + j) * 4;
+                ctx.beginPath();
+                ctx.arc(x, y, 2.2, 0, Math.PI*2);
+                ctx.fillStyle = 'rgba(66,133,244,0.85)';
+                ctx.fill();
+              }
+            }
+            requestAnimationFrame(animateDownloadParticles);
+          }
+          window.addEventListener('DOMContentLoaded', () => {
+            resizeDownloadParticles();
+            animateDownloadParticles();
+            window.addEventListener('resize', resizeDownloadParticles);
+          });
+        </script>
+    <style>
+      .download-card-section {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin: 56px 0 0 0;
+      }
+      .download-card {
+        position: relative;
+        background: #101014;
+        border-radius: 36px;
+        width: 90vw;
+        max-width: 1200px;
+        min-height: 420px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 4px 32px 0 rgba(0,0,0,0.18);
+        margin: 0 auto;
+      }
+      #downloadParticles {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        z-index: 1;
+        pointer-events: none;
+        display: block;
+      }
+      .download-card-content {
+        position: relative;
+        z-index: 2;
+        color: #fff;
+        padding: 56px 64px;
+        max-width: 600px;
+      }
+      .download-card-content h2 {
+        font-size: 3rem;
+        font-weight: 400;
+        margin: 0 0 36px 0;
+        line-height: 1.1;
+      }
+      .download-buttons {
+        display: flex;
+        gap: 18px;
+      }
+      .download-btn {
+        border-radius: 2em;
+        font-size: 1.25rem;
+        font-weight: 500;
+        padding: 0.9em 2.2em;
+        text-decoration: none;
+        border: none;
+        transition: background 0.2s, color 0.2s;
+        box-shadow: none;
+        display: inline-block;
+      }
+      .download-btn.white {
+        background: #fff;
+        color: #222;
+      }
+      .download-btn.white:hover {
+        background: #e0e0e0;
+      }
+      .download-btn.dark {
+        background: #23242a;
+        color: #fff;
+      }
+      .download-btn.dark:hover {
+        background: #33344a;
+      }
+      @media (max-width: 900px) {
+        .download-card-content {
+          padding: 32px 18px;
+        }
+        .download-card-content h2 {
+          font-size: 2.1rem;
+        }
+      }
+    </style>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+  </head>
+  <body>
+    <canvas id="particle-canvas" class="particle-canvas"></canvas>
+    <header class="top-nav">
+      <div class="brand-and-nav">
+        <a href="https://antigravity.google/download" class="brand">
+          <img
+            src="images/logo1.png"
+            alt="Google Antigravity logo"
+            class="brand-icon"
+          />
+          <span class="brand-name">Google Antigravity</span>
+        </a>
+        <nav>
+          <ul>
+            <li><a href="#">Product</a></li>
+            <li class="nav-dropdown nav-dropdown--mega">
+              <a href="#" class="has-caret">Use Cases</a>
+              <div class="nav-dropdown-panel nav-dropdown-panel--mega">
+                <div class="nav-mega-copy">
+                  <p class="nav-mega-eyebrow">Use cases</p>
+                  <h3>Intuitive for every type of builder</h3>
+                  <p>Explore how Google Antigravity helps you build</p>
+                  <a href="#" class="pill-link">See overview</a>
+                </div>
+                <div class="nav-mega-simple-list">
+                  <a href="#" class="nav-mega-simple">
+                    <div class="nav-mega-simple-text">
+                      <span class="nav-mega-link-title">Professional</span>
+                      <span class="nav-mega-link-copy"
+                        >Production-grade workflows</span
+                      >
+                    </div>
+                    <span class="nav-mega-simple-arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </a>
+                  <a href="#" class="nav-mega-simple">
+                    <div class="nav-mega-simple-text">
+                      <span class="nav-mega-link-title">Frontend</span>
+                      <span class="nav-mega-link-copy"
+                        >Pixel-perfect delivery</span
+                      >
+                    </div>
+                    <span class="nav-mega-simple-arrow" aria-hidden="true"
+                        .view-blog-btn {
+                          background: #f5f5f7;
+                          color: #222;
+                          border-radius: 2em;
+                          padding: 0.55em 1.7em;
+                          font-size: 1.15rem;
+                          font-weight: 500;
+                          text-decoration: none;
+                          box-shadow: none;
+                          border: none;
+                          transition: background 0.2s;
+                          margin-left: 16px;
+                        }
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Blog</a></li>
+            <li class="nav-dropdown nav-dropdown--mega nav-dropdown--resources">
+              <a href="#" class="has-caret">Resources</a>
+              <div class="nav-dropdown-panel nav-dropdown-panel--mega">
+                <div class="nav-mega-copy">
+                  <p class="nav-mega-eyebrow">Resources</p>
+                  <h3>Everything you need to stay up-to-date and get help</h3>
+                  <p>Documentation, updates, and support in one place.</p>
+                  <a href="#" class="pill-link">Explore resources</a>
+                </div>
+                <div class="nav-mega-simple-list">
+                  <a href="#" class="nav-mega-simple">
+                    <div class="nav-mega-simple-text">
+                      <span class="nav-mega-link-title">Documentation</span>
+                      <span class="nav-mega-link-copy"
+                        >Guides and official references</span
+                      >
+                    </div>
+                    <span class="nav-mega-simple-arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </a>
+                  <a href="#" class="nav-mega-simple">
+                        .blog-card-image img {
+                          width: 100%;
+                          height: auto;
+                          max-height: 370px;
+                          object-fit: contain;
+                          border-radius: 16px;
+                          display: block;
+                        }
+                    >
+                  </a>
+                  <a href="#" class="nav-mega-simple">
+                    <div class="nav-mega-simple-text">
+                      <span class="nav-mega-link-title">Support</span>
+                      <span class="nav-mega-link-copy"
+                        >Connect with specialists</span
+                      >
+                    </div>
+                    <span class="nav-mega-simple-arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="actions">
+        <a href="#" class="download-link">
+          <span>Download</span>
+          <svg
+            class="download-link-icon"
+            viewBox="0 0 24 24"
+            role="presentation"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M12 4v10m0 0 4-4m-4 4-4-4M5 20h14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img
+          src="images/logo2.png"
+          alt="Antigravity badge"
+          class="hero-secondary-logo"
+        />
+        <h1>Experience liftoff</h1>
+        <p class="hero-subtitle">with the next-generation IDE</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-dark">
+            <svg
+              class="btn-icon"
+              viewBox="0 0 24 24"
+              focusable="false"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 3l9-1.5v9.5H2V3zm9 10.5v9.5L2 21v-7.5h9zm2-12l9-1.5v10.5h-9V1.5zm9 12v9.5l-9-1.5v-8h9z"
+                fill="currentColor"
+              />
+            </svg>
+            <span>Download for Windows</span>
+          </a>
+          <a href="#" class="btn btn-light">Explore use cases</a>
+        </div>
+        <div class="hero-video" aria-label="Product teaser video">
+          <iframe
+            src="https://www.youtube.com/embed/SVCBA-pBgt0"
+            title="Google Antigravity demo"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+      <section class="typing-section">
+        <p class="typing-description" style="display: none">
+          Google Antigravity is our agentic<br />
+          development platform, evolving the<br />
+          IDE into the agent-first era.<span class="typing-cursor">|</span>
+        </p>
+      </section>
+
+      <section class="icons-section">
+        <div class="icon-item">
+          <span class="material-symbols-outlined">dashboard_customize</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">auto_awesome</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">code_blocks</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">code</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">keyboard_tab</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">device_hub</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">file_copy</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">keyboard_return</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">refresh</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">search</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">edit</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">deployed_code</span>
+        </div>
+        <div class="icon-item">
+          <span class="material-symbols-outlined">folder</span>
+        </div>
+      </section>
+
+      <section class="presentation-container">
+        <div class="presentation-sticky-wrapper">
+          <div class="presentation-slide">
+            <div class="slide-content">
+              <div class="slide-text">
+                <h2 class="slide-title">An AI IDE Core</h2>
+                <p class="slide-description">
+                  Google Antigravity's Editor view offers tab autocompletion,
+                  natural language code commands, and a configurable, and
+                  context-aware configurable agent.
+                </p>
+              </div>
+              <div class="slide-image">
+                <img src="images/c1.png" alt="AI IDE Core" />
+              </div>
+            </div>
+          </div>
+
+          <div class="presentation-slide">
+            <div class="slide-content">
+              <div class="slide-text">
+                <h2 class="slide-title">Higher-level Abstractions</h2>
+                <p class="slide-description">
+                  A more intuitive task-based approach to monitoring agent
+                  activity, presenting you with essential artifacts and
+                  verification results to build trust.
+                </p>
+              </div>
+              <div class="slide-image">
+                <img src="images/c2.png" alt="Higher-level Abstractions" />
+              </div>
+            </div>
+          </div>
+
+          <div class="presentation-slide">
+            <div class="slide-content">
+              <div class="slide-text">
+                <h2 class="slide-title">Cross-surface Agents</h2>
+                <p class="slide-description">
+                  Synchronized agentic control across your editor, terminal, and
+                  browser for powerful development workflows.
+                </p>
+              </div>
+              <div class="slide-image">
+                <img src="images/c3.png" alt="Cross-surface Agents" />
+              </div>
+            </div>
+          </div>
+
+          <div class="presentation-slide">
+            <div class="slide-content">
+              <div class="slide-text">
+                <h2 class="slide-title">User Feedback</h2>
+                <p class="slide-description">
+                  Intuitively integrate feedback across surfaces and artifacts
+                  to guide and refine the agent's work.
+                </p>
+              </div>
+              <div class="slide-image">
+                <img src="images/c4.png" alt="User Feedback" />
+              </div>
+            </div>
+          </div>
+
+          <div class="presentation-slide">
+            <div class="slide-content">
+              <div class="slide-text">
+                <h2 class="slide-title">An Agent-First Experience</h2>
+                <p class="slide-description">
+                  Manage multiple agents at the same time, across any workspace,
+                  from one central mission control view.
+                </p>
+                <a href="#" class="explore-button">Explore Product</a>
+              </div>
+              <div class="slide-image">
+                <img src="images/c5.png" alt="Agent-First Experience" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="developer-section">
+        <div class="developer-content">
+          <div class="developer-left">
+            <h2 class="developer-title">
+              Built for developers<br />for the agent-first era
+            </h2>
+          </div>
+          <div class="developer-right">
+            <p class="developer-description">
+              Google Antigravity is built for user trust, whether you're a
+              professional developer working in a large enterprise codebase, a
+              hobbyist vibe-coding in their spare time, or anyone in between.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="video-carousel-section">
+        <div class="carousel-sticky-wrapper">
+          <div class="carousel-container">
+            <div class="carousel-wrapper">
+              <div class="carousel-track">
+                <div class="video-card active">
+                  <div class="video-wrapper" data-video-id="yiHKlPuZ73c">
+                    <img
+                      src="images/carr1.jpg"
+                      alt="Frontend developer"
+                      class="video-thumbnail"
+                    />
+                    <div class="video-overlay">
+                      <h3 class="video-overlay-title">
+                        Frontend developer<span class="typing-cursor">|</span>
+                      </h3>
+                    </div>
+                    <div class="video-play-button">
+                      <span class="material-symbols-outlined">play_circle</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="video-card">
+                  <div class="video-wrapper" data-video-id="htV29JrMXmA">
+                    <img
+                      src="images/carr2.jpg"
+                      alt="Backend developer"
+                      class="video-thumbnail"
+                    />
+                    <div class="video-overlay">
+                      <h3 class="video-overlay-title">
+                        Backend developer<span class="typing-cursor">|</span>
+                      </h3>
+                    </div>
+                    <div class="video-play-button">
+                      <span class="material-symbols-outlined">play_circle</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="video-card">
+                  <div class="video-wrapper" data-video-id="B4do6xuIgD4">
+                    <img
+                      src="images/carr3.jpg"
+                      alt="Full-stack developer"
+                      class="video-thumbnail"
+                    />
+                    <div class="video-overlay">
+                      <h3 class="video-overlay-title">
+                        Full-stack developer<span class="typing-cursor">|</span>
+                      </h3>
+                    </div>
+                    <div class="video-play-button">
+                      <span class="material-symbols-outlined">play_circle</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-info-container">
+              <div class="video-info-slide active" data-index="0">
+                <div class="video-text">
+                  <h3 class="video-title">Frontend developer</h3>
+                  <p class="video-description">
+                    Streamline UX development<br />
+                    by leveraging browser-in-the-loop agents<br />
+                    to automate repetitive tasks.
+                  </p>
+                  <a href="#" class="video-link">
+                    View case
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                  </a>
+                </div>
+                <div class="video-nav-buttons">
+                  <button class="carousel-nav prev" id="prevBtn">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                  </button>
+                  <button class="carousel-nav next" id="nextBtn">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-info-slide" data-index="1">
+                <div class="video-text">
+                  <h3 class="video-title">Backend developer</h3>
+                  <p class="video-description">
+                    Build scalable APIs and services<br />
+                    with AI-powered code assistance.
+                  </p>
+                  <a href="#" class="video-link">
+                    View case
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                  </a>
+                </div>
+                <div class="video-nav-buttons">
+                  <button class="carousel-nav prev">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                  </button>
+                  <button class="carousel-nav next">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-info-slide" data-index="2">
+                <div class="video-text">
+                  <h3 class="video-title">Full-stack developer</h3>
+                  <p class="video-description">
+                    Accelerate development across the entire stack<br />
+                    with intelligent coding tools.
+                  </p>
+                  <a href="#" class="video-link">
+                    View case
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                  </a>
+                </div>
+                <div class="video-nav-buttons">
+                  <button class="carousel-nav prev">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                  </button>
+                  <button class="carousel-nav next">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Particle Morphing Section -->
+      <section class="particle-morphing-section">
+        <div class="morphing-container">
+          <div class="morph-left">
+            <canvas id="morphCanvas1"></canvas>
+            <div class="morph-text">
+              <p class="morph-label">Available at no charge</p>
+              <h2>For developers</h2>
+              <p class="morph-subtitle">Achieve new heights</p>
+              <button class="morph-button">Download</button>
+            </div>
+          </div>
+          <div class="morph-right">
+            <canvas id="morphCanvas2"></canvas>
+            <div class="morph-text">
+              <p class="morph-label">Coming soon</p>
+              <h2>For organizations</h2>
+              <p class="morph-subtitle">Level up your entire team</p>
+              <button class="morph-button morph-button-outline">Notify me</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Latest Blogs Section insertado debajo de morphing -->
+      <section class="latest-blogs-section">
+        <div class="latest-blogs-header">
+          <h2>Latest Blogs</h2>
+          <a href="#" class="view-blog-btn">View blog</a>
+        </div>
+        <div class="latest-blogs-cards">
+          <div class="blog-card">
+            <div class="blog-card-image">
+              <img src="images/blog1.png" alt="Google Antigravity x Nano Banana Pro" />
+            </div>
+            <h3>Nano Banana Pro in Google Antigravity</h3>
+            <div class="blog-card-meta">Nov 20, 2025 &nbsp; Product</div>
+            <a href="#" class="blog-card-link">Read blog <span class="material-symbols-outlined">arrow_forward</span></a>
+          </div>
+          <div class="blog-card">
+            <div class="blog-card-image">
+              <img src="images/blog2.png" alt="Introducing Google Antigravity" />
+            </div>
+            <h3>Introducing Google Antigravity</h3>
+            <div class="blog-card-meta">Nov 18, 2025 &nbsp; Product</div>
+            <a href="#" class="blog-card-link">Read blog <span class="material-symbols-outlined">arrow_forward</span></a>
+          </div>
+        </div>
+          <style>
+            .latest-blogs-section {
+              padding: 56px 0 32px 0;
+              margin: 0 0 32px 0;
+            }
+            .latest-blogs-header {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin: 0 56px 32px 56px;
+            }
+            .latest-blogs-header h2 {
+              font-size: 2.8rem;
+              font-weight: 500;
+              margin: 0;
+            }
+            .view-blog-btn {
+              background: #f5f5f7;
+              color: #222;
+              border-radius: 2em;
+              padding: 0.7em 2em;
+              font-size: 1.2rem;
+              font-weight: 500;
+              text-decoration: none;
+              box-shadow: none;
+              border: none;
+              transition: background 0.2s;
+              margin-left: 16px;
+            }
+            .view-blog-btn:hover {
+              background: #e0e0e0;
+            }
+            .latest-blogs-cards {
+              display: flex;
+              gap: 48px;
+              margin: 0 56px;
+            }
+            .blog-card {
+              background: none;
+              box-shadow: none;
+              border-radius: 20px;
+              width: 400px;
+              min-width: 320px;
+              max-width: 100%;
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+            }
+            .blog-card-image {
+              background: #141518;
+              border-radius: 20px;
+              width: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              margin-bottom: 18px;
+              min-height: 320px;
+              max-height: 380px;
+              overflow: hidden;
+            }
+            .blog-card-image img {
+              width: 100%;
+              height: auto;
+              max-height: 380px;
+              object-fit: contain;
+              border-radius: 16px;
+              display: block;
+            }
+            .blog-card h3 {
+              font-size: 2rem;
+              font-weight: 400;
+              margin: 0 0 10px 0;
+            }
+            .blog-card-meta {
+              color: #888;
+              font-size: 1.1rem;
+              margin-bottom: 10px;
+            }
+            .blog-card-link {
+              color: #222;
+              font-size: 1.1rem;
+              text-decoration: none;
+              display: inline-flex;
+              align-items: center;
+              gap: 4px;
+              transition: color 0.2s;
+            }
+            .blog-card-link:hover {
+              color: #4285f4;
+            }
+            @media (max-width: 1000px) {
+              .latest-blogs-cards {
+                flex-direction: column;
+                gap: 32px;
+              }
+              .blog-card {
+                width: 100%;
+                min-width: 0;
+              }
+            }
+          </style>
+      </section>
+
+      <section class="video-section">
+ 
+      </section>
+
+    </main>
+
+            <section class="download-card-section" style="width:100%;display:flex;justify-content:center;margin:56px 0 0 0;">
+              <div class="download-card" style="position:relative;background:#101014;border-radius:64px;width:100vw;max-width:2200px;min-height:1000px;overflow:hidden;display:flex;align-items:center;box-shadow:0 12px 64px 0 rgba(0,0,0,0.25);margin:0 auto;">
+                <canvas id="downloadParticles" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block;"></canvas>
+                <div class="download-card-content" style="position:relative;z-index:2;color:#fff;padding:56px 64px;max-width:600px;">
+                  <h2 style="font-size:3rem;font-weight:400;margin:0 0 36px 0;line-height:1.1;">Download Google<br>Antigravity for<br>Windows</h2>
+                  <div class="download-buttons" style="display:flex;gap:18px;">
+                    <a href="#" class="download-btn white" style="border-radius:2em;font-size:1.25rem;font-weight:500;padding:0.9em 2.2em;text-decoration:none;border:none;transition:background 0.2s,color 0.2s;box-shadow:none;display:inline-block;background:#fff;color:#222;">Download for x64</a>
+                    <a href="#" class="download-btn dark" style="border-radius:2em;font-size:1.25rem;font-weight:500;padding:0.9em 2.2em;text-decoration:none;border:none;transition:background 0.2s,color 0.2s;box-shadow:none;display:inline-block;background:#23242a;color:#fff;">Download for ARM64</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+    <script>
+      function resizeDownloadParticles() {
+        const card = document.querySelector('.download-card');
+        const canvas = document.getElementById('downloadParticles');
+        if (!canvas || !card) return;
+        const rect = card.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+      // Partícula: posición, velocidad, color
+      class Particle {
+        constructor(x, y) {
+          this.x = x;
+          this.y = y;
+          // Más velocidad y dispersión
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.5 + Math.random() * 2.5;
+          this.vx = Math.cos(angle) * speed * (1.2 + Math.random());
+          this.vy = Math.sin(angle) * speed * (1.2 + Math.random());
+          this.radius = 2.2 + Math.random() * 1.5;
+          this.alpha = 1;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          this.vx *= 0.96;
+          this.vy *= 0.96;
+          this.alpha *= 0.96;
+        }
+        draw(ctx) {
+          ctx.save();
+          ctx.globalAlpha = this.alpha;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+          ctx.fillStyle = 'rgba(66,133,244,0.85)';
+          ctx.shadowColor = '#4285f4';
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      let particles = [];
+      function animateDownloadParticles() {
+        const canvas = document.getElementById('downloadParticles');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles = particles.filter(p => p.alpha > 0.05 && p.x > 0 && p.x < canvas.width && p.y > 0 && p.y < canvas.height);
+        for (const p of particles) {
+          p.update();
+          p.draw(ctx);
+        }
+        requestAnimationFrame(animateDownloadParticles);
+      }
+      function handleCardMouseMove(e) {
+        const card = document.querySelector('.download-card');
+        const canvas = document.getElementById('downloadParticles');
+        if (!canvas || !card) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        // Más partículas por movimiento
+        for (let i = 0; i < 12; i++) {
+          particles.push(new Particle(x, y));
+        }
+      }
+      window.addEventListener('DOMContentLoaded', () => {
+        resizeDownloadParticles();
+        animateDownloadParticles();
+        window.addEventListener('resize', resizeDownloadParticles);
+        const card = document.querySelector('.download-card');
+        if (card) {
+          card.addEventListener('mousemove', handleCardMouseMove);
+        }
+      });
+    </script>
+
+    <!-- Navegación superior tipo footer (según imagen) -->
+    <section class="pre-footer-nav" style="width:100vw;max-width:100vw;padding:96px 0 32px 0;display:flex;flex-direction:column;align-items:stretch;box-sizing:border-box;">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:flex-start;">
+        <div style="flex:1;min-width:220px;padding-left:5vw;">
+          <span style="font-size:2.5rem;font-weight:400;letter-spacing:-1px;line-height:1.1;">Experience liftoff</span>
+        </div>
+        <div style="display:flex;gap:80px;padding-right:5vw;">
+          <div style="min-width:160px;">
+            <div style="font-size:1.35rem;font-weight:500;margin-bottom:18px;">Product</div>
+            <ul style="list-style:none;padding:0;margin:0;line-height:2.1;">
+              <li><a href="#" style="color:#18191a;text-decoration:none;font-size:1.08rem;">Download</a></li>
+              <li><a href="#" style="color:#18191a;text-decoration:none;font-size:1.08rem;">Product</a></li>
+              <li><a href="#" style="color:#18191a;text-decoration:none;font-size:1.08rem;">Docs</a></li>
+              <li><a href="#" style="color:#18191a;text-decoration:none;font-size:1.08rem;">Changelog</a></li>
+            </ul>
+          </div>
+          <div style="min-width:160px;">
+            <div style="font-size:1.35rem;font-weight:500;margin-bottom:18px;">Resources</div>
+            <ul style="list-style:none;padding:0;margin:0;line-height:2.1;">
+              <li><a href="#" style="color:#18191a;text-decoration:none;font-size:1.08rem;">Blog</a></li>
+              <li><a href="#" style="color:#18191a;text-decoration:none;font-size:1.08rem;">Pricing</a></li>
+              <li><a href="#" style="color:#18191a;text-decoration:none;font-size:1.08rem;">Use Cases</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div style="width:100%;text-align:center;margin-top:48px;">
+        <span style="font-size:250px;font-weight:700;letter-spacing:-10px;line-height:1.05;display:inline-block;">
+          Antigravi<span style="display:inline-block;position:relative;top:-54px;">t</span><span style="display:inline-block;position:relative;top:-54px;">y</span>
+        </span>
+      </div>
+    </section>
+    <footer style="width:100vw;padding:24px 0 18px 0;background:#fff;box-sizing:border-box;">
+      <div style="max-width:100vw;display:flex;align-items:center;gap:32px;">
+        <div style="padding-left:80px;min-width:120px;">
+          <span style="font-family:'Product Sans',Arial,sans-serif;font-size:1.5rem;font-weight:500;color:#5f6368;letter-spacing:-1px;">Google</span>
+        </div>
+        <div style="flex:1;display:flex;justify-content:center;">
+          <nav style="display:flex;gap:36px;font-size:14px;font-weight:400;color:#5f6368;">
+            <a href="#" style="color:#5f6368;text-decoration:none;">About Google</a>
+            <a href="#" style="color:#5f6368;text-decoration:none;">Google Products</a>
+            <a href="#" style="color:#5f6368;text-decoration:none;">Privacy</a>
+            <a href="#" style="color:#5f6368;text-decoration:none;">Terms</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+    <div id="videoModal" class="video-modal">
+      <div class="video-modal-content">
+        <button class="video-modal-close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+        <div class="video-modal-wrapper">
+          <iframe
+            id="videoPlayer"
+            src=""
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+  
+
+    <script src="header-scroll.js"></script>
+    <script src="typing-animation.js"></script>
+    <script src="particle-bg.js"></script>
+    <script src="presentation-scroll.js"></script>
+    <script src="carousel.js"></script>
+    <script src="video-modal.js"></script>
+    <script src="particle-morph.js"></script>
+  </body>
+</html>
